@@ -71,10 +71,210 @@ For hardware implementation, Android sends control commands to Raspberry Pi thro
 12. Activate or deactivate the corresponding relay circuit.
 13. Repeat the process for other appliances.
 14. Stop.
+# XML PROGRAM
+```
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
+    <TextView
+        android:text="SMART HOME CONTROL"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:text="Control Your Home Appliances"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:padding="15dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:text="LIGHT"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btnLight"
+        android:text="LIGHT ON"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/tvLight"
+        android:text="Light Status: OFF"
+        android:textSize="18sp"
+        android:padding="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="#999999"/>
+
+    <TextView
+        android:text="FAN"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btnFan"
+        android:text="FAN ON"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/tvFan"
+        android:text="Fan Status: OFF"
+        android:textSize="18sp"
+        android:padding="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="#999999"/>
+
+    <TextView
+        android:text="MOTOR"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btnMotor"
+        android:text="MOTOR ON"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/tvMotor"
+        android:text="Motor Status: OFF"
+        android:textSize="18sp"
+        android:padding="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+```
+
+# JAVA PROGRAM
+```
+
+package com.example.temperaturemonitoring;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.*;
+
+public class MainActivity extends Activity {
+
+    EditText etTemperature, etHumidity;
+
+    Button btnCheck;
+
+    TextView tvTemperature, tvHumidity, tvStatus;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etTemperature = findViewById(R.id.etTemperature);
+        etHumidity = findViewById(R.id.etHumidity);
+
+        btnCheck = findViewById(R.id.btnCheck);
+
+        tvTemperature = findViewById(R.id.tvTemperature);
+        tvHumidity = findViewById(R.id.tvHumidity);
+        tvStatus = findViewById(R.id.tvStatus);
+
+        btnCheck.setOnClickListener(v -> checkReadings());
+    }
+
+    void checkReadings() {
+
+        String tempInput =
+                etTemperature.getText().toString().trim();
+
+        String humidityInput =
+                etHumidity.getText().toString().trim();
+
+        if (tempInput.isEmpty() ||
+                humidityInput.isEmpty()) {
+
+            Toast.makeText(this,
+                    "Please enter both readings",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        try {
+
+            double temperature =
+                    Double.parseDouble(tempInput);
+
+            double humidity =
+                    Double.parseDouble(humidityInput);
+
+            if (temperature < -50 ||
+                    temperature > 100 ||
+                    humidity < 0 ||
+                    humidity > 100) {
+
+                Toast.makeText(this,
+                        "Enter valid sensor readings",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            tvTemperature.setText(
+                    "Temperature: " + temperature + " °C");
+
+            tvHumidity.setText(
+                    "Humidity: " + humidity + " %");
+
+            if (temperature > 35 || humidity > 70) {
+
+                tvStatus.setText(
+                        "WARNING: High Temperature or Humidity!");
+
+            } else {
+
+                tvStatus.setText(
+                        "System Status: NORMAL");
+
+            }
+
+        } catch (NumberFormatException e) {
+
+            Toast.makeText(this,
+                    "Invalid input",
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+}
+```
 ## 6. EXPECTED OUTPUT
 
 **SMART HOME APPLIANCE MONITORING AND CONTROL SYSTEM**
+<img width="1920" height="1080" alt="Screenshot (403)" src="https://github.com/user-attachments/assets/cd590a51-5e45-44c4-bca2-d52c9eb9ff95" />
+
 
 ## 7. APPLICATION FEATURES
 - User-friendly graphical interface.
